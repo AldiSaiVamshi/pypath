@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="auth"><small class="eyebrow">START YOUR JOURNEY</small><h1>Create your <em>account.</em></h1><form method="post" class="form-card">{% csrf_token %}{{ form.as_p }}<button class="primary">Create account</button></form><p>Already learning here? <a href="{% url 'login' %}">Log in.</a></p></section>{% endblock %}

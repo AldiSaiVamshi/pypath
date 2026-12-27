@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: pypath
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn pypath_site.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.1
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://*.onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pypath-db
+          property: connectionString
+databases:
+  - name: pypath-db
+    plan: free
+    databaseName: pypath
+    user: pypath
